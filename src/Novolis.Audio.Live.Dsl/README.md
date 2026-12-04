@@ -14,7 +14,7 @@ Completion-friendly helpers building `LiveProgramDefinition` and pattern nodes f
 dotnet add package Novolis.Audio.Live.Dsl
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). References `Novolis.Audio.Live`, `Novolis.Audio.Patterns`.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). References `Novolis.Audio.Live`, `Novolis.Audio.Patterns`.
 
 ## Quick start
 

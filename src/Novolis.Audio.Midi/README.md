@@ -14,7 +14,7 @@ MIDI piano instruments, beat-grid **music score / piano-roll**, Standard MIDI Fi
 dotnet add package Novolis.Audio.Midi
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`).
 
 ## Quick start
 

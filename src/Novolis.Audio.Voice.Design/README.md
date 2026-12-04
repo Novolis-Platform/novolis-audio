@@ -14,7 +14,7 @@ Editable voice preset model, validation, effect-chain builder, preview factory, 
 dotnet add package Novolis.Audio.Voice.Design
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). References voice abstractions, effects, profiles.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). References voice abstractions, effects, profiles.
 
 ## Quick start
 

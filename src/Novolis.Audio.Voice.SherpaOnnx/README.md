@@ -14,7 +14,7 @@ Sherpa-ONNX offline TTS, STT, and VAD backends for the Novolis voice stack.
 dotnet add package Novolis.Audio.Voice.SherpaOnnx
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`), Sherpa-ONNX model files.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`), Sherpa-ONNX model files.
 
 ## Quick start
 

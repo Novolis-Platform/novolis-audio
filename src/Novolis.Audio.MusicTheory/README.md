@@ -14,7 +14,7 @@ Typed musical primitives — pitch, notes, chords, tempo, duration, velocity, an
 dotnet add package Novolis.Audio.MusicTheory
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`).
 
 ## Quick start
 

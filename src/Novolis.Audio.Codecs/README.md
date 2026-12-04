@@ -14,7 +14,7 @@ Codec contracts for future Ogg/Opus support. WAV I/O lives in [`Novolis.Audio.Co
 dotnet add package Novolis.Audio.Codecs
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). References `Novolis.Audio.Core`.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). References `Novolis.Audio.Core`.
 
 ## Quick start
 

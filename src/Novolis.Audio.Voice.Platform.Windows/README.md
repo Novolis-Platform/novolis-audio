@@ -14,7 +14,7 @@ Windows `System.Speech` TTS adapter implementing `IVoiceService` — Speak and W
 dotnet add package Novolis.Audio.Voice.Platform.Windows
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`), Windows.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`), Windows.
 
 ## Quick start
 

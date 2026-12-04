@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
-  <!-- Generated from build/version.json via scripts/sync-version-props.ps1 -->
+  <!-- Generated from build/version.json via scripts/sync-version-props.cs -->
   <PropertyGroup Label="Novolis platform version (YEAR.MAJOR.MINOR; BUILD from CI)">
     <NovolisYear>2026</NovolisYear>
     <NovolisMajor>1</NovolisMajor>
-    <NovolisMinor>6</NovolisMinor>
-    <NovolisPlatformVersion>2026.1.6</NovolisPlatformVersion>
+    <NovolisMinor>11</NovolisMinor>
+    <NovolisPlatformVersion>2026.1.11</NovolisPlatformVersion>
     <NovolisPackageFloatVersion>2026.1.*</NovolisPackageFloatVersion>
     <NovolisLocalBuild Condition="'$(NovolisLocalBuild)' == ''">1</NovolisLocalBuild>
   </PropertyGroup>

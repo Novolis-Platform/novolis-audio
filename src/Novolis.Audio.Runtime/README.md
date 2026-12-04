@@ -14,7 +14,7 @@ Miniaudio-backed `IAudioEngine` implementation for game and app sound playback.
 dotnet add package Novolis.Audio.Runtime
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). Pulls [`Novolis.Audio.Native`](../Novolis.Audio.Native/README.md) and [`Novolis.Audio.Bindings`](../Novolis.Audio.Bindings/README.md).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). Pulls [`Novolis.Audio.Native`](../Novolis.Audio.Native/README.md) and [`Novolis.Audio.Bindings`](../Novolis.Audio.Bindings/README.md).
 
 ## Quick start
 

@@ -33,7 +33,7 @@ Other Novolis Audio packages retain their own licenses (typically MIT).
 dotnet add package Novolis.Audio.Voice.EdgeTts
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`).
 
 ## Quick start
 
@@ -74,7 +74,7 @@ var mp3 = await tts.SynthesizeToMp3Async("Hello.");
 ## Notes
 
 - Output format is `audio-24khz-48kbitrate-mono-mp3`.
-- Cross-platform (`net10.0`).
+- Cross-platform (`net11.0`).
 - Not wired into `IVoiceSynthesizer` (that expects PCM). Use this when you want MP3 from Edge Read Aloud directly.
 
 ## Related packages

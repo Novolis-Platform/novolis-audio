@@ -14,7 +14,7 @@ PCM effect chain for voice synthesis DSP — gain, dynamics, noise gate, radio h
 dotnet add package Novolis.Audio.Effects
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). References `Novolis.Audio.Filters`.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). References `Novolis.Audio.Filters`.
 
 ## Quick start
 

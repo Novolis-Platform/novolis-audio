@@ -14,7 +14,7 @@ Live session control plane — compile programs, queue swaps, and transport snap
 dotnet add package Novolis.Audio.Live
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). References `Novolis.Audio.Patterns`, `Novolis.Audio.MusicTheory`.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). References `Novolis.Audio.Patterns`, `Novolis.Audio.MusicTheory`.
 
 ## Quick start
 

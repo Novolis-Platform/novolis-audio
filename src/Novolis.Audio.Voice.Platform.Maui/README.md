@@ -14,7 +14,7 @@ MAUI `TextToSpeech` adapter implementing `IVoiceService` — **Speak only**; no 
 dotnet add package Novolis.Audio.Voice.Platform.Maui
 ```
 
-**Prerequisites:** MAUI app targeting `net10.0-android`, `net10.0-ios`, `net10.0-maccatalyst`, or `net10.0-windows`.
+**Prerequisites:** MAUI app targeting `net11.0-android`, `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows`.
 
 ## Quick start
 

@@ -14,7 +14,7 @@ View-model projections and analysis snapshots for Live program UIs — graph tre
 dotnet add package Novolis.Audio.Live.Visuals
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). References `Novolis.Audio.Live`, `Novolis.Audio.Patterns`.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). References `Novolis.Audio.Live`, `Novolis.Audio.Patterns`.
 
 ## Quick start
 

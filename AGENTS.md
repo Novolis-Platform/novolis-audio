@@ -4,7 +4,7 @@ Guidance for AI agents in **novolis-audio**.
 
 ## What this repo is
 
-Manifest-driven **.NET 10** bindings to `novolis_audio` (miniaudio shim). Universal API in `Novolis.Audio.Abstractions`; native playback via `Novolis.Audio.Runtime`.
+Manifest-driven **.NET 11** bindings to `novolis_audio` (miniaudio shim). Universal API in `Novolis.Audio.Abstractions`; native playback via `Novolis.Audio.Runtime`.
 
 **Consumer entry (game SFX):** `Novolis.Audio` or `MiniaudioAudioEngine` + abstractions.
 

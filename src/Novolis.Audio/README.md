@@ -14,7 +14,7 @@ Meta package for cross-platform Novolis audio: abstractions plus miniaudio-backe
 dotnet add package Novolis.Audio
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`).
 
 ## Quick start
 

@@ -14,7 +14,7 @@ v0 NAudio oscillator synthesis for Live — realtime `WaveOut` engine and offlin
 dotnet add package Novolis.Audio.Live.Render
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`). References `Novolis.Audio.Live`, `Novolis.Audio.Patterns`, NAudio.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`). References `Novolis.Audio.Live`, `Novolis.Audio.Patterns`, NAudio.
 
 ## Quick start
 

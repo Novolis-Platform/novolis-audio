@@ -14,7 +14,7 @@ Voice facade: `SpeakAsync` and `WriteToFileAsync` over synthesizer, effects, and
 dotnet add package Novolis.Audio.Voice
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`).
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`).
 
 ## Quick start
 

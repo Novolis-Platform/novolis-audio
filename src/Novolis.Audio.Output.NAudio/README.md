@@ -16,7 +16,7 @@ Not related to `Novolis.Audio.Live` — the live-coding host lives in LiveStudio
 dotnet add package Novolis.Audio.Output.NAudio
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`), Windows for endpoint probing.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`), Windows for endpoint probing.
 
 ## Quick start
 

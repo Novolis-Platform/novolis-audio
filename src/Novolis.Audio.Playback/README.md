@@ -14,7 +14,7 @@ NAudio-backed PCM playback and microphone capture for the voice/speech pipeline.
 dotnet add package Novolis.Audio.Playback
 ```
 
-**Prerequisites:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (`net10.0`), NAudio.
+**Prerequisites:** [.NET 11 SDK](https://dotnet.microsoft.com/download) (`net11.0`), NAudio.
 
 ## Quick start
 

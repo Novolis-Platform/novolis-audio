@@ -4,7 +4,7 @@
     <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.402" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.9.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.9.0" />
     <PackageVersion Include="MessagePack" Version="3.1.12" />
@@ -15,8 +15,8 @@
     <PackageVersion Include="Novolis.CodeGen.Pipeline" Version="2026.1.*" />
     <PackageVersion Include="Novolis.MSBuild.CodeGen" Version="2026.1.*" />
     <PackageVersion Include="System.IO.Abstractions" Version="22.3.0" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0" />
     <PackageVersion Include="NAudio" Version="3.2.0" />
     <PackageVersion Include="NAudio.Wasapi" Version="3.2.0" />
     <PackageVersion Include="SkiaSharp" Version="4.153.1" />
@@ -30,8 +30,8 @@
     <PackageVersion Include="YamlDotNet" Version="18.1.0" />
     <PackageVersion Include="org.k2fsa.sherpa.onnx" Version="1.13.8" />
     <PackageVersion Include="KokoroSharp.CPU" Version="0.8.4" />
-    <PackageVersion Include="Microsoft.Maui.Controls" Version="10.0.110" />
-    <PackageVersion Include="Microsoft.Maui.Essentials" Version="10.0.110" />
+    <PackageVersion Include="Microsoft.Maui.Controls" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Maui.Essentials" Version="11.0.0" />
     <PackageVersion Include="System.Speech" Version="10.0.13" />
     <PackageVersion Include="Azure.Core" Version="1.63.0" />
     <PackageVersion Include="Microsoft.CognitiveServices.Speech" Version="1.52.0" />
