@@ -16,7 +16,7 @@ This package **refuses** to fetch hosts such as `artlist.io` / Epidemic Sound. P
 ## Install
 
 ```xml
-<PackageReference Include="Novolis.Audio.Catalog" Version="2026.1.*" />
+<PackageReference Include="Novolis.Audio.Catalog" Version="2027.0.*" />
 ```
 
 ## Quick start

@@ -3,7 +3,7 @@
 ## Game SFX
 
 ```xml
-<PackageReference Include="Novolis.Audio" Version="2026.1.*" />
+<PackageReference Include="Novolis.Audio" Version="2027.0.*" />
 ```
 
 Sources: nuget.org + GitHub Packages (`Novolis.*`).
@@ -30,13 +30,13 @@ engine.Start();
 ## Voice / TTS
 
 ```xml
-<PackageReference Include="Novolis.Audio.Voice" Version="2026.1.*" />
+<PackageReference Include="Novolis.Audio.Voice" Version="2027.0.*" />
 ```
 
 Optional archetypes:
 
 ```xml
-<PackageReference Include="Novolis.Audio.Voice.Profiles" Version="2026.1.*" />
+<PackageReference Include="Novolis.Audio.Voice.Profiles" Version="2027.0.*" />
 ```
 
 ```csharp

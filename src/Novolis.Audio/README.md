@@ -49,5 +49,5 @@ Headless tests: use `NullAudioEngine` from `Novolis.Audio.Abstractions` (include
 
 ## Support
 
-Pre-release (`2026.1.*` on GitHub Packages). Native playback uses a miniaudio-backed C shim with manifest-driven codegen (same pattern as `novolis-raylib`).
+Pre-release (`2027.0.*` on GitHub Packages). Native playback uses a miniaudio-backed C shim with manifest-driven codegen (same pattern as `novolis-raylib`).
 

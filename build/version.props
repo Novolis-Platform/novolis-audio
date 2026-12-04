@@ -2,11 +2,11 @@
 <Project>
   <!-- Generated from build/version.json via scripts/sync-version-props.cs -->
   <PropertyGroup Label="Novolis platform version (YEAR.MAJOR.MINOR; BUILD from CI)">
-    <NovolisYear>2026</NovolisYear>
-    <NovolisMajor>1</NovolisMajor>
-    <NovolisMinor>11</NovolisMinor>
-    <NovolisPlatformVersion>2026.1.11</NovolisPlatformVersion>
-    <NovolisPackageFloatVersion>2026.1.*</NovolisPackageFloatVersion>
+    <NovolisYear>2027</NovolisYear>
+    <NovolisMajor>0</NovolisMajor>
+    <NovolisMinor>0</NovolisMinor>
+    <NovolisPlatformVersion>2027.0.0</NovolisPlatformVersion>
+    <NovolisPackageFloatVersion>2027.0.*</NovolisPackageFloatVersion>
     <NovolisLocalBuild Condition="'$(NovolisLocalBuild)' == ''">1</NovolisLocalBuild>
   </PropertyGroup>
 </Project>

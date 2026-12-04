@@ -47,5 +47,5 @@ Maintainers run `Novolis.Audio.Pipeline` (`maintainer` profile) which consumes t
 
 ## Support
 
-Pre-release (`2026.1.*` on GitHub Packages). Manifest IDs and fingerprints are verified in the audio codegen pipeline.
+Pre-release (`2027.0.*` on GitHub Packages). Manifest IDs and fingerprints are verified in the audio codegen pipeline.
 
