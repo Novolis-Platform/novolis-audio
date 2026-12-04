@@ -4,7 +4,7 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0-android</TargetFramework>
-    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>Novolis.Audio.Voice.Platform.Android</RootNamespace>
