@@ -4,8 +4,8 @@
   <PropertyGroup Label="Novolis platform version (YEAR.MAJOR.MINOR; BUILD from CI)">
     <NovolisYear>2027</NovolisYear>
     <NovolisMajor>0</NovolisMajor>
-    <NovolisMinor>0</NovolisMinor>
-    <NovolisPlatformVersion>2027.0.0</NovolisPlatformVersion>
+    <NovolisMinor>1</NovolisMinor>
+    <NovolisPlatformVersion>2027.0.1</NovolisPlatformVersion>
     <NovolisPackageFloatVersion>2027.0.*</NovolisPackageFloatVersion>
     <NovolisLocalBuild Condition="'$(NovolisLocalBuild)' == ''">1</NovolisLocalBuild>
   </PropertyGroup>

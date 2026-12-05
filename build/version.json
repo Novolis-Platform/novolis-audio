@@ -1,7 +1,7 @@
 {
   "year": 2027,
   "major": 0,
-  "minor": 0,
+  "minor": 1,
   "dotnetBaseline": "net11.0",
   "publicPackage": true
 }

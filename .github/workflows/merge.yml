@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - 'build/version.json'
       - 'build/version.props'
       - 'docs/**'
       - '**.md'
