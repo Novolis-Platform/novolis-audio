@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="$(MSBuildThisFileDirectory)..\..\build\Novolis.Audio.Packaging.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Novolis.Manuscript.Export.Audio</RootNamespace>
+    <AssemblyName>Novolis.Audio.Voice.EdgeTts.Manuscript</AssemblyName>
+    <PackageId>Novolis.Audio.Voice.EdgeTts.Manuscript</PackageId>
+    <IsPackable>true</IsPackable>
+    <Description>Edge TTS adapter for the manuscript audiobook synthesizer.</Description>
+    <PackageTags>novolis;audio;manuscript;tts;edge-tts</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Novolis.Audio.Voice.EdgeTts\Novolis.Audio.Voice.EdgeTts.csproj" />
+    <LibraryReference Include="Novolis.Manuscript.Export.Audio" />
+  </ItemGroup>
+
+</Project>

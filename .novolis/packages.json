@@ -19,6 +19,12 @@
       ],
       "project": "src/Novolis.Audio.Voice.EdgeTts/Novolis.Audio.Voice.EdgeTts.csproj"
     },
+    "Novolis.Audio.Voice.EdgeTts.Manuscript": {
+      "paths": [
+        "src/Novolis.Audio.Voice.EdgeTts.Manuscript/**"
+      ],
+      "project": "src/Novolis.Audio.Voice.EdgeTts.Manuscript/Novolis.Audio.Voice.EdgeTts.Manuscript.csproj"
+    },
     "Novolis.Audio.Voice.Platform.Android": {
       "paths": [
         "src/Novolis.Audio.Voice.Platform.Android/**"
