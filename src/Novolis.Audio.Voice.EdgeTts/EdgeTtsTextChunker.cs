@@ -64,7 +64,18 @@ internal static class EdgeTtsTextChunker
 
     private static int FindChunkEnd(string text, int start, int maxUtf8Bytes)
     {
-        // Grow by runes until the next rune would exceed the budget.
+        var scan = ScanUtf8Budget(text, start, maxUtf8Bytes);
+        if (scan.Index >= text.Length)
+            return text.Length;
+
+        return ChooseWordBoundary(text, start, scan)
+            ?? ForceMinimalProgress(text, start);
+    }
+
+    private readonly record struct Utf8ScanState(int Index, int LastSafeBoundary, int LastNewline, int LastSpace);
+
+    private static Utf8ScanState ScanUtf8Budget(string text, int start, int maxUtf8Bytes)
+    {
         var byteCount = 0;
         var index = start;
         var lastSafeBoundary = start;
@@ -73,62 +84,97 @@ internal static class EdgeTtsTextChunker
 
         while (index < text.Length)
         {
-            if (IsInsideXmlEntity(text, index))
+            if (TryConsumeXmlEntity(text, ref index, ref byteCount, maxUtf8Bytes))
             {
-                // Consume the whole entity as one unit.
-                var entityEnd = text.IndexOf(';', index);
-                if (entityEnd < 0)
-                    entityEnd = text.Length - 1;
-
-                var entityLen = entityEnd + 1 - index;
-                var entityBytes = Encoding.UTF8.GetByteCount(text.AsSpan(index, entityLen));
-                if (byteCount + entityBytes > maxUtf8Bytes)
-                    break;
-
-                byteCount += entityBytes;
-                index = entityEnd + 1;
                 lastSafeBoundary = index;
                 continue;
             }
 
-            if (!Rune.TryGetRuneAt(text, index, out var rune))
-            {
-                // Lone surrogate — treat as a single UTF-16 unit via EncoderFallback replacement length.
-                var loneBytes = Encoding.UTF8.GetByteCount(text.AsSpan(index, 1));
-                if (byteCount + loneBytes > maxUtf8Bytes)
-                    break;
-                byteCount += loneBytes;
-                index++;
-                lastSafeBoundary = index;
-                continue;
-            }
-
-            var runeBytes = rune.Utf8SequenceLength;
-            if (byteCount + runeBytes > maxUtf8Bytes)
+            if (!TryConsumeCodeUnit(text, ref index, ref byteCount, maxUtf8Bytes, out var runeConsumed))
                 break;
 
-            byteCount += runeBytes;
-            index += rune.Utf16SequenceLength;
             lastSafeBoundary = index;
+            if (!runeConsumed.HasRune)
+                continue;
 
-            if (rune.Value == '\n')
+            if (runeConsumed.Rune.Value == '\n')
                 lastNewline = index;
-            else if (rune.Value == ' ')
+            else if (runeConsumed.Rune.Value == ' ')
                 lastSpace = index;
         }
 
-        if (index >= text.Length)
-            return text.Length;
+        return new Utf8ScanState(index, lastSafeBoundary, lastNewline, lastSpace);
+    }
 
-        if (lastNewline > start)
-            return lastNewline;
-        if (lastSpace > start)
-            return lastSpace;
-        if (lastSafeBoundary > start)
-            return lastSafeBoundary;
+    private readonly record struct RuneConsumeResult(bool HasRune, Rune Rune);
 
-        // Single rune/entity larger than budget should not happen for normal XML entities;
-        // force progress by taking at least one rune.
+    private static bool TryConsumeXmlEntity(string text, ref int index, ref int byteCount, int maxUtf8Bytes)
+    {
+        if (!IsInsideXmlEntity(text, index))
+            return false;
+
+        var entityEnd = text.IndexOf(';', index);
+        if (entityEnd < 0)
+            entityEnd = text.Length - 1;
+
+        var entityLen = entityEnd + 1 - index;
+        var entityBytes = Encoding.UTF8.GetByteCount(text.AsSpan(index, entityLen));
+        if (byteCount + entityBytes > maxUtf8Bytes)
+            return false;
+
+        byteCount += entityBytes;
+        index = entityEnd + 1;
+        return true;
+    }
+
+    private static bool TryConsumeCodeUnit(
+        string text,
+        ref int index,
+        ref int byteCount,
+        int maxUtf8Bytes,
+        out RuneConsumeResult runeConsumed)
+    {
+        if (!Rune.TryGetRuneAt(text, index, out var rune))
+        {
+            var loneBytes = Encoding.UTF8.GetByteCount(text.AsSpan(index, 1));
+            if (byteCount + loneBytes > maxUtf8Bytes)
+            {
+                runeConsumed = default;
+                return false;
+            }
+
+            byteCount += loneBytes;
+            index++;
+            runeConsumed = new RuneConsumeResult(false, default);
+            return true;
+        }
+
+        var runeBytes = rune.Utf8SequenceLength;
+        if (byteCount + runeBytes > maxUtf8Bytes)
+        {
+            runeConsumed = default;
+            return false;
+        }
+
+        byteCount += runeBytes;
+        index += rune.Utf16SequenceLength;
+        runeConsumed = new RuneConsumeResult(true, rune);
+        return true;
+    }
+
+    private static int? ChooseWordBoundary(string text, int start, Utf8ScanState scan)
+    {
+        if (scan.LastNewline > start)
+            return scan.LastNewline;
+        if (scan.LastSpace > start)
+            return scan.LastSpace;
+        if (scan.LastSafeBoundary > start)
+            return scan.LastSafeBoundary;
+        return null;
+    }
+
+    private static int ForceMinimalProgress(string text, int start)
+    {
         if (Rune.TryGetRuneAt(text, start, out var first))
             return start + first.Utf16SequenceLength;
         return Math.Min(start + 1, text.Length);

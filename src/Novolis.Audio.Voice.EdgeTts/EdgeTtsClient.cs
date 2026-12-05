@@ -198,18 +198,42 @@ public sealed class EdgeTtsClient : IDisposable
         bool allowSkewRetry,
         CancellationToken cancellationToken)
     {
-        var connectionId = Guid.NewGuid().ToString("N");
-        var uri = new Uri(
+        using var socket = CreateSocket();
+        if (await TryReconnectAfterSkewAsync(
+                socket,
+                BuildSynthesizeUri(Guid.NewGuid().ToString("N")),
+                allowSkewRetry,
+                cancellationToken).ConfigureAwait(false))
+        {
+            return await SynthesizeChunkAsync(
+                    escapedText, voice, rate, volume, pitch, destination,
+                    allowSkewRetry: false, cancellationToken)
+                .ConfigureAwait(false);
+        }
+
+        await SendSynthesisRequestAsync(socket, escapedText, voice, rate, volume, pitch, cancellationToken)
+            .ConfigureAwait(false);
+        return await PumpSynthesisAudioAsync(socket, destination, cancellationToken).ConfigureAwait(false);
+    }
+
+    private static Uri BuildSynthesizeUri(string connectionId) =>
+        new(
             $"{EdgeTtsConstants.WssUrl}" +
             $"&ConnectionId={connectionId}" +
             $"&Sec-MS-GEC={EdgeTtsDrm.GenerateSecMsGec()}" +
             $"&Sec-MS-GEC-Version={EdgeTtsConstants.SecMsGecVersion}");
 
-        using var socket = CreateSocket();
-
+    /// <summary>True when caller should retry synthesis after clock-skew adjustment.</summary>
+    private async Task<bool> TryReconnectAfterSkewAsync(
+        ClientWebSocket socket,
+        Uri uri,
+        bool allowSkewRetry,
+        CancellationToken cancellationToken)
+    {
         try
         {
             await ConnectWithTimeoutAsync(socket, uri, cancellationToken).ConfigureAwait(false);
+            return false;
         }
         catch (EdgeTtsException)
         {
@@ -225,31 +249,43 @@ public sealed class EdgeTtsClient : IDisposable
                 socket.HttpStatusCode == HttpStatusCode.Forbidden &&
                 EdgeTtsDrm.TryAdjustSkewFromHeaders(socket.HttpResponseHeaders))
             {
-                return await SynthesizeChunkAsync(
-                        escapedText, voice, rate, volume, pitch, destination,
-                        allowSkewRetry: false, cancellationToken)
-                    .ConfigureAwait(false);
+                return true;
             }
 
-            if (socket.HttpStatusCode == HttpStatusCode.Forbidden)
-            {
-                throw new EdgeTtsException(
-                    "Authentication retry failed after WebSocket 403.",
-                    ex);
-            }
+            throw MapSynthesizeConnectFailure(socket, ex);
+        }
+    }
 
-            if (IsTimeout(ex))
-            {
-                throw new EdgeTtsException(
-                    "Timed out connecting to Edge Read Aloud.",
-                    ex);
-            }
-
-            throw new EdgeTtsException(
-                $"WebSocket connection rejected{(socket.HttpStatusCode != 0 ? $" ({(int)socket.HttpStatusCode})" : "")}.",
+    private static EdgeTtsException MapSynthesizeConnectFailure(ClientWebSocket socket, Exception ex)
+    {
+        if (socket.HttpStatusCode == HttpStatusCode.Forbidden)
+        {
+            return new EdgeTtsException(
+                "Authentication retry failed after WebSocket 403.",
                 ex);
         }
 
+        if (IsTimeout(ex))
+        {
+            return new EdgeTtsException(
+                "Timed out connecting to Edge Read Aloud.",
+                ex);
+        }
+
+        return new EdgeTtsException(
+            $"WebSocket connection rejected{(socket.HttpStatusCode != 0 ? $" ({(int)socket.HttpStatusCode})" : "")}.",
+            ex);
+    }
+
+    private static async Task SendSynthesisRequestAsync(
+        ClientWebSocket socket,
+        string escapedText,
+        string voice,
+        string rate,
+        string volume,
+        string pitch,
+        CancellationToken cancellationToken)
+    {
         await SendTextAsync(socket, EdgeTtsProtocol.BuildSpeechConfigMessage(), cancellationToken)
             .ConfigureAwait(false);
         await SendTextAsync(
@@ -257,7 +293,13 @@ public sealed class EdgeTtsClient : IDisposable
                 EdgeTtsProtocol.BuildSsmlMessage(voice, rate, volume, pitch, escapedText),
                 cancellationToken)
             .ConfigureAwait(false);
+    }
 
+    private async Task<bool> PumpSynthesisAudioAsync(
+        ClientWebSocket socket,
+        Stream destination,
+        CancellationToken cancellationToken)
+    {
         var buffer = new byte[64 * 1024];
         using var message = new MemoryStream();
         var wroteAudio = false;
@@ -267,26 +309,9 @@ public sealed class EdgeTtsClient : IDisposable
             cancellationToken.ThrowIfCancellationRequested();
             message.SetLength(0);
 
-            WebSocketReceiveResult result;
-            try
-            {
-                do
-                {
-                    result = await ReceiveWithTimeoutAsync(socket, buffer, cancellationToken)
-                        .ConfigureAwait(false);
-                    if (result.MessageType == WebSocketMessageType.Close)
-                        break;
-                    message.Write(buffer, 0, result.Count);
-                } while (!result.EndOfMessage);
-            }
-            catch (Exception ex) when (IsTimeout(ex) && !cancellationToken.IsCancellationRequested)
-            {
-                throw new EdgeTtsException(
-                    "Timed out waiting for audio from Edge Read Aloud.",
-                    ex);
-            }
-
-            if (result!.MessageType == WebSocketMessageType.Close)
+            var result = await ReadFullWebSocketMessageAsync(socket, buffer, message, cancellationToken)
+                .ConfigureAwait(false);
+            if (result.MessageType == WebSocketMessageType.Close)
                 break;
 
             var payload = message.ToArray();
@@ -302,6 +327,34 @@ public sealed class EdgeTtsClient : IDisposable
         }
 
         return wroteAudio;
+    }
+
+    private async Task<WebSocketReceiveResult> ReadFullWebSocketMessageAsync(
+        ClientWebSocket socket,
+        byte[] buffer,
+        MemoryStream message,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            WebSocketReceiveResult result;
+            do
+            {
+                result = await ReceiveWithTimeoutAsync(socket, buffer, cancellationToken)
+                    .ConfigureAwait(false);
+                if (result.MessageType == WebSocketMessageType.Close)
+                    return result;
+                message.Write(buffer, 0, result.Count);
+            } while (!result.EndOfMessage);
+
+            return result;
+        }
+        catch (Exception ex) when (IsTimeout(ex) && !cancellationToken.IsCancellationRequested)
+        {
+            throw new EdgeTtsException(
+                "Timed out waiting for audio from Edge Read Aloud.",
+                ex);
+        }
     }
 
     private async Task ConnectWithTimeoutAsync(
