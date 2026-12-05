@@ -3,21 +3,19 @@
   <Import Project="$(MSBuildThisFileDirectory)..\..\build\Novolis.Audio.Packaging.props" />
 
   <PropertyGroup>
-    <TargetFrameworks>net11.0-android;net11.0-ios;net11.0-maccatalyst;net11.0-windows10.0.19041.0</TargetFrameworks>
+    <!-- The managed adapter calls Essentials; the MAUI app selects its platform implementation. -->
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>Novolis.Audio.Voice.Platform.Maui</RootNamespace>
     <AssemblyName>Novolis.Audio.Voice.Platform.Maui</AssemblyName>
     <PackageId>Novolis.Audio.Voice.Platform.Maui</PackageId>
     <IsPackable>true</IsPackable>
-    <UseMaui>true</UseMaui>
-    <SingleProject>true</SingleProject>
-    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Description>MAUI TextToSpeech IVoiceService adapter (Speak only; no PCM export or effect chain).</Description>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="Microsoft.Maui.Essentials" />
   </ItemGroup>
 

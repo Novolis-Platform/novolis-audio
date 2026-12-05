@@ -15,6 +15,8 @@ dotnet add package Novolis.Audio.Voice.Platform.Maui
 ```
 
 **Prerequisites:** MAUI app targeting `net11.0-android`, `net11.0-ios`, `net11.0-maccatalyst`, or `net11.0-windows`.
+The adapter ships one managed `net11.0` assembly. The MAUI app's target framework
+selects the platform-specific Essentials implementation at restore time.
 
 ## Quick start
 

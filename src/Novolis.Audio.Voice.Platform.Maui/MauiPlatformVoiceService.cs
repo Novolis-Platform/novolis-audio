@@ -9,6 +9,9 @@ public sealed class MauiPlatformVoiceService : IVoiceService
     private readonly PlatformSpeechOptions _speech;
     private readonly Func<string, string>? _normalize;
 
+    /// <summary>Creates an adapter for speech playback in a MAUI app.</summary>
+    /// <param name="speech">Optional voice, pitch, volume, and rate settings.</param>
+    /// <param name="normalizeText">Optional text transformation to apply before playback.</param>
     public MauiPlatformVoiceService(
         PlatformSpeechOptions? speech = null,
         Func<string, string>? normalizeText = null)
@@ -36,7 +39,7 @@ public sealed class MauiPlatformVoiceService : IVoiceService
         {
             var locale = locales.FirstOrDefault(l =>
                 string.Equals(l.Language, _speech.Locale, StringComparison.OrdinalIgnoreCase)
-                || l.ToString().StartsWith(_speech.Locale, StringComparison.OrdinalIgnoreCase));
+                || l.ToString()?.StartsWith(_speech.Locale, StringComparison.OrdinalIgnoreCase) == true);
             if (locale is not null)
                 options.Locale = locale;
         }
